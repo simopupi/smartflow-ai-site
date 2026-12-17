@@ -6,6 +6,13 @@
   <title>SmartFlow AI | Gestionali su misura e CRM per Artigiani e PMI</title>
   <meta name="description" content="Elimina carta, fogli volanti e preventivi scritti la sera. Web app gestionali su misura per ditte artigiane, impiantisti e micro-imprese." />
 
+  <!-- ANTEPRIMA SU WHATSAPP / SOCIAL (OPEN GRAPH) -->
+  <meta property="og:title" content="SmartFlow AI | Gestionali su misura e CRM per Artigiani e PMI" />
+  <meta property="og:description" content="Elimina carta, fogli volanti e preventivi scritti la sera. Web app gestionali su misura usabili dal telefono sul posto e dal PC in ufficio." />
+  <meta property="og:image" content="https://smartflow-ai-site.vercel.app/logo.png" />
+  <meta property="og:url" content="https://smartflow-ai-site.vercel.app/" />
+  <meta property="og:type" content="website" />
+
   <!-- LOGO NELLA SCHEDA DEL BROWSER (FAVICON) -->
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -27,10 +34,11 @@
         <img src="logo.png" alt="SmartFlow AI" class="h-14 w-auto object-contain sm:h-16" />
       </a>
 
-      <nav class="hidden items-center gap-8 text-sm font-medium text-stone-700 md:flex">
+      <nav class="hidden items-center gap-7 text-sm font-medium text-stone-700 md:flex">
         <a href="#soluzioni" class="transition hover:text-stone-950">Soluzioni</a>
-        <a href="#come-funziona" class="transition hover:text-stone-950">Come funziona</a>
+        <a href="#settori" class="transition hover:text-stone-950">Settori</a>
         <a href="#prezzi" class="transition hover:text-stone-950">Investimento</a>
+        <a href="#faq" class="transition hover:text-stone-950">FAQ</a>
         <a href="#contatti" class="transition hover:text-stone-950">Contatti</a>
       </nav>
 
@@ -121,8 +129,51 @@
     </div>
   </section>
 
+  <!-- PER CHI È PENSATO (SETTORI) -->
+  <section id="settori" class="border-t border-slate-800/80 py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Settori ideali</span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Per chi è pensato SmartFlow AI</h2>
+        <p class="mt-3 text-slate-400">Se lavori su chiamata, intervento o preventivo e vuoi smettere di perdere ore tra carte, messaggi sparsi e conti a mano, siamo il partner giusto.</p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h3 class="text-lg font-bold text-white">Idraulici & Termoidraulici</h3>
+          <p class="mt-2 text-sm text-slate-400">Gestione guasti, manutenzioni caldaie, listini materiali, diritto di chiamata e IVA agevolata al 10% o 22%.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h3 class="text-lg font-bold text-white">Elettricisti & Impiantisti</h3>
+          <p class="mt-2 text-sm text-slate-400">Reportistica interventi rapidi, foto impianti prima/dopo, preventivi su misura e storico per ogni cliente.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h3 class="text-lg font-bold text-white">Imprese Edili & Cartongessisti</h3>
+          <p class="mt-2 text-sm text-slate-400">Tracciamento ore squadra, materiali di consumo in cantiere e consuntivi sempre allineati ai costi reali.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h3 class="text-lg font-bold text-white">Riparatori & Manutentori</h3>
+          <p class="mt-2 text-sm text-slate-400">Schede intervento con firma digitale su smartphone, ricambi utilizzati e promemoria scadenze periodiche.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h3 class="text-lg font-bold text-white">Artigiani & Squadre sul campo</h3>
+          <p class="mt-2 text-sm text-slate-400">Tutto quello che succede fuori sede arriva subito in ufficio, ordinato e pronto per essere preventivato o fatturato.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h3 class="text-lg font-bold text-white">Piccole Aziende & Laboratori</h3>
+          <p class="mt-2 text-sm text-slate-400">CRM leggeri, controllo margini, magazzino essenziale e preventivi professionali su carta intestata.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- COME FUNZIONA -->
-  <section id="come-funziona" class="border-t border-slate-800/80 py-20">
+  <section id="come-funziona" class="border-t border-slate-800/80 bg-slate-900/40 py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Come lavoriamo insieme</h2>
@@ -130,17 +181,17 @@
       </div>
 
       <div class="mt-14 grid gap-6 sm:grid-cols-3">
-        <div class="rounded-xl border border-slate-800/80 bg-slate-900/30 p-6">
+        <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Step 1</span>
           <h3 class="mt-2 text-lg font-bold text-white">Analisi del flusso reale</h3>
           <p class="mt-2 text-sm text-slate-400">Ci racconti come gestisci oggi preventivi, listini e interventi. Ti mostriamo una demo funzionante sul tuo settore.</p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-slate-900/30 p-6">
+        <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Step 2</span>
           <h3 class="mt-2 text-lg font-bold text-white">Personalizzazione rapida</h3>
           <p class="mt-2 text-sm text-slate-400">Configuriamo l'app con il tuo logo, i tuoi dati fiscali, le tue tariffe orarie e i tuoi listini materiali.</p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-slate-900/30 p-6">
+        <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Step 3</span>
           <h3 class="mt-2 text-lg font-bold text-white">Messa online e affiancamento</h3>
           <p class="mt-2 text-sm text-slate-400">Attiviamo il tuo gestionale privato su cloud, accessibile da qualsiasi dispositivo, con supporto diretto quando serve.</p>
@@ -150,7 +201,7 @@
   </section>
 
   <!-- INVESTIMENTO / PREZZI -->
-  <section id="prezzi" class="border-t border-slate-800/80 bg-slate-900/40 py-20">
+  <section id="prezzi" class="border-t border-slate-800/80 py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
       <div class="text-center">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Investimento chiaro, zero sorprese</h2>
@@ -191,8 +242,95 @@
     </div>
   </section>
 
+  <!-- UN UNICO REFERENTE DIRETTO (CEO & FOUNDER) -->
+  <section class="border-t border-slate-800/80 bg-slate-900/40 py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8 sm:p-10">
+        <div class="flex flex-col items-center gap-8 md:flex-row md:items-center">
+          <!-- Spazio per la tua foto (salva il file come simone.jpg su GitHub) -->
+          <div class="shrink-0">
+            <div class="h-40 w-40 overflow-hidden rounded-2xl border-2 border-blue-500/40 bg-slate-800 shadow-lg flex items-center justify-center">
+              <img src="simone.jpg" alt="Simone - CEO & Founder SmartFlow AI" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden h-full w-full flex-col items-center justify-center text-center p-3 text-slate-400 text-xs">
+                <span class="font-semibold text-slate-300">Foto Simone</span>
+                <span class="mt-1">Carica simone.jpg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center md:text-left">
+            <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-blue-400">
+              TRUST THE PROCESS
+            </p>
+            <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+              Un unico referente diretto
+            </h2>
+            <p class="mt-1 text-sm font-semibold text-slate-300">
+              Simone — <span class="text-blue-400">CEO &amp; Founder</span>
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              Quando scegli SmartFlow AI non hai a che fare con call center, ticket infiniti o venditori che spariscono dopo la firma. Parli direttamente con chi analizza i tuoi processi e progetta il tuo gestionale giorno dopo giorno.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ANTI-OBIEZIONE -->
+  <section id="faq" class="border-t border-slate-800/80 py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Domande frequenti</span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Dubbi? Ecco le risposte dirette</h2>
+      </div>
+
+      <div class="mt-10 space-y-4">
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5" open>
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
+            Devo installare programmi pesanti sul telefono o sul PC?
+            <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            No. È una web app moderna: si apre direttamente dal browser (Safari, Chrome, Edge) su qualsiasi smartphone, tablet o computer, e puoi salvarla nella schermata home come un'icona esattamente come una normale app.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
+            Posso caricare il mio listino prezzi in Excel o CSV?
+            <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Sì. Durante la fase di setup importiamo i tuoi listini fornitori, le tue tariffe orarie e il diritto di chiamata, così i tecnici possono scegliere gli articoli in pochi secondi senza riscriverli a mano.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
+            I dati dei miei clienti e dei miei preventivi restano miei?
+            <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Assolutamente sì. Il tuo database è privato ed esclusivo per la tua ditta. Puoi esportare i tuoi dati e i tuoi preventivi in qualsiasi momento senza vincoli.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
+            E se il gestionale mi serve con una funzione specifica del mio mestiere?
+            <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            È proprio il motivo per cui esiste SmartFlow AI. Non ti vendiamo un pacchetto rigido: partiamo da una base solida e la adattiamo al modo reale in cui lavora la tua squadra.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTATTI VISIBILI IN CHIARO -->
-  <section id="contatti" class="border-t border-slate-800/80 py-20">
+  <section id="contatti" class="border-t border-slate-800/80 bg-slate-900/40 py-20">
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Contatti diretti</h2>
@@ -203,7 +341,7 @@
         <!-- Telefono -->
         <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
           <div class="text-xs font-semibold uppercase tracking-wider text-blue-400">Telefono</div>
-          <div class="mt-2 text-lg font-bold text-white">+39 3499569581</div>
+          <div class="mt-2 text-lg font-bold text-white">+39 349 956 9581</div>
           <p class="mt-1 text-xs text-slate-400">Chiamata diretta o SMS</p>
           <a href="tel:+393499569581" class="mt-4 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300">
             Chiama ora →
@@ -225,7 +363,7 @@
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">WhatsApp</div>
           <div class="mt-2 text-lg font-bold text-white">+39 349 956 9581</div>
           <p class="mt-1 text-xs text-slate-400">Risposta rapida per demo e info</p>
-          <a href="https://wa.me/3499569581?text=Ciao%20SmartFlow%20AI,%20vorrei%20informazioni"
+          <a href="https://wa.me/393499569581?text=Ciao%20SmartFlow%20AI,%20vorrei%20informazioni"
              target="_blank"
              class="mt-4 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300">
             Apri chat WhatsApp →
