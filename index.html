@@ -23,9 +23,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(16px);
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
     .reveal.is-visible {
@@ -35,139 +37,164 @@
     input[type="range"] {
       accent-color: #3b82f6;
     }
+    .ambient-hero {
+      background:
+        radial-gradient(65% 55% at 50% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
+        radial-gradient(40% 40% at 85% 20%, rgba(16, 185, 129, 0.07), transparent 70%);
+    }
+    .ambient-price {
+      background: radial-gradient(60% 60% at 50% 35%, rgba(59, 130, 246, 0.12), transparent 72%);
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
 
-  <!-- NAVBAR CHIARA CON LOGO PIÙ GRANDE -->
+  <!-- BARRA AVANZAMENTO LETTURA -->
+  <div class="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-transparent pointer-events-none">
+    <div id="read-progress" class="h-full w-0 bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- NAVBAR CHIARA CON DRAWER MOBILE -->
   <header class="sticky top-0 z-50 border-b border-stone-200/90 bg-[#f8f9fa]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
       <a href="#" class="flex items-center" aria-label="SmartFlow AI Home">
-        <img src="logo.png" alt="SmartFlow AI" class="h-14 w-auto object-contain sm:h-16" />
+        <img src="logo.png" alt="SmartFlow AI" class="h-12 w-auto object-contain sm:h-15" />
       </a>
 
       <nav class="hidden items-center gap-7 text-sm font-medium text-stone-700 md:flex">
         <a href="#soluzioni" class="transition hover:text-stone-950">Soluzioni</a>
-        <a href="#esperienza" class="transition hover:text-stone-950">Prova live</a>
+        <a href="#esperienza" class="transition hover:text-stone-950">Metodo</a>
         <a href="#settori" class="transition hover:text-stone-950">Settori</a>
         <a href="#prezzi" class="transition hover:text-stone-950">Investimento</a>
         <a href="#faq" class="transition hover:text-stone-950">FAQ</a>
         <a href="#contatti" class="transition hover:text-stone-950">Contatti</a>
       </nav>
 
-      <a href="#contatti"
-         class="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500">
-        Contatti
-      </a>
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/393499569581?text=Ciao%20Simone,%20vorrei%20parlare%20di%20un%20gestionale%20su%20misura"
+           target="_blank"
+           class="hidden rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500 sm:inline-flex">
+          Parla su WhatsApp
+        </a>
+        <button type="button" id="menu-toggle" aria-label="Apri menu"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 md:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- DRAWER MOBILE -->
+    <div id="mobile-drawer" class="hidden border-t border-stone-200 bg-[#f8f9fa] px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-stone-700">
+        <a href="#soluzioni" class="mobile-link py-1 hover:text-stone-950">Soluzioni</a>
+        <a href="#esperienza" class="mobile-link py-1 hover:text-stone-950">Metodo &amp; Calcolatore</a>
+        <a href="#settori" class="mobile-link py-1 hover:text-stone-950">Settori</a>
+        <a href="#prezzi" class="mobile-link py-1 hover:text-stone-950">Investimento</a>
+        <a href="#faq" class="mobile-link py-1 hover:text-stone-950">FAQ</a>
+        <a href="#contatti" class="mobile-link py-1 hover:text-stone-950">Contatti</a>
+        <a href="https://wa.me/393499569581?text=Ciao%20Simone,%20vorrei%20parlare%20di%20un%20gestionale%20su%20misura"
+           target="_blank"
+           class="mt-1 rounded-xl bg-blue-600 px-4 py-2.5 text-center font-semibold text-white">
+          Scrivi su WhatsApp
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- HERO + VIDEO NORMALE -->
-  <section class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28">
-    <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+  <!-- HERO -->
+  <section class="ambient-hero relative overflow-hidden pt-16 pb-24 sm:pt-24 sm:pb-32">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
       <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-semibold text-blue-300">
         <span class="h-2 w-2 rounded-full bg-blue-400"></span>
-        Software e Automazioni per Micro-Imprese e Artigiani
+        Progettazione su misura per Micro-Imprese e Artigiani
       </div>
 
-      <h1 class="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-tight">
-        Basta fogli volanti e preventivi scritti la sera. <span class="text-blue-400">Digitalizza la tua ditta</span> su misura.
+      <h1 class="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
+        Basta fogli volanti e conti la sera. <span class="text-blue-400">Costruiamo il gestionale</span> intorno alla tua ditta.
       </h1>
 
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-        Progettiamo web app gestionali, CRM e sistemi di raccolta interventi utilizzabili dal telefono sul posto e dal PC in ufficio. Cuciti esattamente sul tuo modo di lavorare.
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        Non ti infiliamo in un software rigido: partiamo dal tuo modo reale di lavorare, dai tuoi listini e dalle tue commesse per creare uno strumento semplice su telefono e PC.
       </p>
 
-      <!-- VIDEO NORMALE -->
-      <div class="mx-auto mt-10 max-w-4xl">
-        <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
-          <video
-            src="demo-scroll.mp4"
-            controls
-            autoplay
-            muted
-            loop
-            playsinline
-            class="h-auto w-full object-cover"
-          ></video>
-        </div>
-      </div>
-
       <!-- METRICHE ANIMATED -->
-      <div class="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-4 rounded-2xl border border-slate-800/90 bg-slate-900/50 p-5">
+      <div class="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-4 rounded-2xl border border-slate-800/80 bg-slate-900/55 p-6 backdrop-blur-sm">
         <div>
           <div class="text-2xl font-extrabold text-white sm:text-3xl"><span class="counter" data-target="100">0</span>%</div>
-          <div class="mt-1 text-xs text-slate-400">Cucito sul tuo flusso</div>
+          <div class="mt-1 text-xs text-slate-400">Su misura del processo</div>
         </div>
         <div class="border-x border-slate-800">
-          <div class="text-2xl font-extrabold text-blue-400 sm:text-3xl"><span class="counter" data-target="30">0</span>s</div>
-          <div class="mt-1 text-xs text-slate-400">Per chiudere un rapportino</div>
+          <div class="text-2xl font-extrabold text-blue-400 sm:text-3xl"><span class="counter" data-target="10">0</span> min</div>
+          <div class="mt-1 text-xs text-slate-400">Per mappare il tuo flusso</div>
         </div>
         <div>
           <div class="text-2xl font-extrabold text-emerald-400 sm:text-3xl"><span class="counter" data-target="0">0</span> app</div>
-          <div class="mt-1 text-xs text-slate-400">Da installare sul telefono</div>
+          <div class="mt-1 text-xs text-slate-400">Pesanti da installare</div>
         </div>
       </div>
 
-      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <a href="#esperienza"
+      <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="https://wa.me/393499569581?text=Ciao%20Simone,%20vorrei%20una%20call%20conoscitiva%20di%2010%20minuti"
+           target="_blank"
            class="w-full rounded-xl bg-blue-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500 sm:w-auto">
-          Prova la demo interattiva
+          Prenota una call (10 min)
         </a>
-        <a href="#contatti"
-           class="w-full rounded-xl border border-slate-700 bg-slate-900 px-7 py-3.5 text-base font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:w-auto">
-          Richiedi una call (10 min)
+        <a href="#esperienza"
+           class="w-full rounded-xl border border-slate-700/90 bg-slate-900/70 px-7 py-3.5 text-base font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:w-auto">
+          Calcola quanto perdi oggi
         </a>
       </div>
     </div>
   </section>
 
   <!-- PROBLEMI RISOLTI / SOLUZIONI -->
-  <section id="soluzioni" class="reveal border-t border-slate-800/80 bg-slate-900/40 py-20">
+  <section id="soluzioni" class="reveal border-t border-slate-800/70 bg-slate-900/35 py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-2xl">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Tutto sotto controllo, dal cantiere all'ufficio</h2>
-        <p class="mt-4 text-slate-400">Niente software complicati pieni di funzioni inutili. Costruiamo solo gli strumenti che ti fanno risparmiare ore ogni settimana.</p>
+        <p class="mt-4 text-slate-400">Niente pacchetti pieni di funzioni inutili. Progettiamo solo i moduli che ti fanno recuperare ore ogni settimana.</p>
       </div>
 
       <div class="mt-12 grid gap-8 md:grid-cols-3">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400 font-bold text-lg">01</div>
-          <h3 class="text-xl font-bold text-white">Mandatini Intervento Mobile</h3>
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/80 p-7">
+          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 font-bold text-lg text-blue-400">01</div>
+          <h3 class="text-xl font-bold text-white">Raccolta interventi sul campo</h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Segna ore lavorate, materiali usati, foto del lavoro e firma del cliente direttamente dallo smartphone sul posto. L'ufficio riceve tutto in tempo reale.
+            Ore, materiali, foto e firma raccolti in modo ordinato dallo smartphone. L'ufficio vede lo stato reale senza rincorrere messaggi.
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-bold text-lg">02</div>
-          <h3 class="text-xl font-bold text-white">Preventivi &amp; Consuntivi in 1 Click</h3>
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/80 p-7">
+          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 font-bold text-lg text-emerald-400">02</div>
+          <h3 class="text-xl font-bold text-white">Preventivi &amp; margini chiari</h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Listini fornitori caricati, calcolo automatico dei margini interni, gestione aliquote IVA e generazione immediata del PDF su carta intestata aziendale.
+            Tariffe, listini e aliquote impostati sulle tue regole, così sai subito cosa resta in tasca prima di inviare un'offerta.
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
-          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400 font-bold text-lg">03</div>
-          <h3 class="text-xl font-bold text-white">CRM Clienti &amp; Scadenze</h3>
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/80 p-7">
+          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-purple-500/15 font-bold text-lg text-purple-400">03</div>
+          <h3 class="text-xl font-bold text-white">Storico clienti &amp; scadenze</h3>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Storico interventi per ogni impianto o cliente, promemoria per manutenzioni periodiche e tracciamento dei preventivi in attesa di risposta.
+            Ogni intervento, impianto o preventivo in attesa resta tracciato in un solo posto, pronto quando il cliente richiama.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ESPERIENZA INTERATTIVA: SWITCH PRIMA/DOPO + SIMULATORE MANDATINO + CALCOLATORE -->
-  <section id="esperienza" class="reveal border-t border-slate-800/80 py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-16">
+  <!-- ESPERIENZA INTERATTIVA: SWITCH PRIMA/DOPO + CALCOLATORE -->
+  <section id="esperienza" class="reveal border-t border-slate-800/70 py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 space-y-12">
 
       <!-- 1. SWITCH PRIMA VS DOPO -->
-      <div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-7 sm:p-10">
+      <div class="rounded-3xl border border-slate-800 bg-slate-900/75 p-7 sm:p-10">
         <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Confronto immediato</span>
-            <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Com'è la tua ditta oggi vs con SmartFlow AI</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Confronto di metodo</span>
+            <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Com'è la tua ditta oggi vs con un flusso su misura</h2>
           </div>
 
           <div class="inline-flex rounded-xl border border-slate-700 bg-slate-950 p-1">
@@ -182,99 +209,31 @@
           </div>
         </div>
 
-        <div id="comparison-panel" class="mt-7 grid gap-4 rounded-2xl border border-blue-500/30 bg-slate-950/90 p-6 sm:grid-cols-3 transition">
+        <div id="comparison-panel" class="mt-7 grid gap-5 rounded-2xl border border-blue-500/30 bg-slate-950/90 p-6 sm:grid-cols-3 transition">
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-blue-400" id="cmp-label-1">Sul campo</div>
-            <p class="mt-2 text-sm text-slate-200" id="cmp-text-1">Compili ore, materiali e firma del cliente in 30 secondi dallo smartphone, anche con una mano sola.</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-200" id="cmp-text-1">Compili ore, materiali e riscontri in pochi tocchi dallo smartphone, con campi pensati per il tuo mestiere.</p>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-blue-400" id="cmp-label-2">La sera</div>
-            <p class="mt-2 text-sm text-slate-200" id="cmp-text-2">Chiudi la giornata libero: niente trascrizioni da foglietti sporchi o foto perse dentro le chat WhatsApp.</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-200" id="cmp-text-2">Chiudi la giornata libero: niente trascrizioni da foglietti sporchi o foto perse dentro le chat WhatsApp.</p>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-blue-400" id="cmp-label-3">Margini &amp; preventivi</div>
-            <p class="mt-2 text-sm text-slate-200" id="cmp-text-3">Listini, IVA e PDF su carta intestata già pronti, con storico completo per ogni cliente o impianto.</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-200" id="cmp-text-3">Listini, IVA e storico cliente sempre allineati, così riduci sviste e tempi morti nella chiusura.</p>
           </div>
         </div>
       </div>
 
-      <!-- 2. MINI-SIMULATORE MANDATINO + 3. CALCOLATORE TEMPO/COSTI -->
-      <div class="grid gap-8 lg:grid-cols-2">
-
-        <!-- SIMULATORE MANDATINO -->
-        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7 sm:p-8 flex flex-col justify-between">
+      <!-- 2. CALCOLATORE TEMPO & COSTI PERSI -->
+      <div class="rounded-3xl border border-slate-800 bg-slate-900/75 p-7 sm:p-10">
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Simulatore live</span>
-            <h3 class="mt-1 text-2xl font-bold text-white">Prova un mandatino al volo</h3>
-            <p class="mt-2 text-sm text-slate-400">Clicca intervento e ore per vedere come esce il riepilogo pronto da inviare.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Calcolatore interattivo</span>
+            <h3 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Quanto ti costa gestire tutto a mano?</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Muovi i cursori per stimare il valore del tempo sottratto ai cantieri o al riposo.</p>
 
-            <div class="mt-6 space-y-5">
-              <div>
-                <div class="text-xs font-semibold text-slate-300 mb-2">1. Tipo intervento</div>
-                <div class="grid grid-cols-1 gap-2 sm:grid-cols-3" id="job-options">
-                  <button type="button" data-job="Riparazione perdita" data-material="35"
-                          class="job-btn rounded-xl border border-blue-500 bg-blue-500/15 px-3 py-2.5 text-left text-xs font-semibold text-white">
-                    Perdita idrica<br><span class="text-slate-400 font-normal">Materiali ~35€</span>
-                  </button>
-                  <button type="button" data-job="Sostituzione miscelatore" data-material="95"
-                          class="job-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-xs font-semibold text-slate-300 hover:border-slate-500">
-                    Miscelatore<br><span class="text-slate-400 font-normal">Materiali ~95€</span>
-                  </button>
-                  <button type="button" data-job="Controllo quadro / impianto" data-material="20"
-                          class="job-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-xs font-semibold text-slate-300 hover:border-slate-500">
-                    Check impianto<br><span class="text-slate-400 font-normal">Materiali ~20€</span>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between text-xs font-semibold text-slate-300 mb-2">
-                  <span>2. Ore tecnico sul posto</span>
-                  <span class="text-blue-400" id="sim-hours-label">2 ore</span>
-                </div>
-                <input id="sim-hours" type="range" min="1" max="8" step="0.5" value="2" class="w-full" />
-              </div>
-
-              <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <div>
-                    <div class="text-[11px] uppercase tracking-wider text-slate-500">Anteprima Rapportino PDF</div>
-                    <div class="text-sm font-bold text-white" id="sim-job-title">Riparazione perdita</div>
-                  </div>
-                  <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">Bozza pronta</span>
-                </div>
-                <div class="mt-3 space-y-1.5 text-xs text-slate-400">
-                  <div class="flex justify-between">
-                    <span>Manodopera (40€/h)</span>
-                    <span class="text-slate-200" id="sim-labor">80 €</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Materiali a listino</span>
-                    <span class="text-slate-200" id="sim-materials">35 €</span>
-                  </div>
-                  <div class="flex justify-between border-t border-slate-800/80 pt-2 text-sm font-bold text-white">
-                    <span>Imponibile stimato</span>
-                    <span class="text-blue-400" id="sim-total">115 €</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <a href="#contatti"
-             class="mt-6 block w-full rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-500/20">
-            Voglio questo flusso con il mio listino →
-          </a>
-        </div>
-
-        <!-- CALCOLATORE TEMPO & COSTI PERSI -->
-        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Calcolatore rapido</span>
-            <h3 class="mt-1 text-2xl font-bold text-white">Quanto ti costa gestire tutto a mano?</h3>
-            <p class="mt-2 text-sm text-slate-400">Muovi i cursori per stimare il valore del tempo perso tra preventivi, carte e conti.</p>
-
-            <div class="mt-6 space-y-6">
+            <div class="mt-7 space-y-6">
               <div>
                 <div class="flex justify-between text-sm font-medium text-slate-200 mb-2">
                   <span>Ore perse a settimana in burocrazia</span>
@@ -290,58 +249,57 @@
                 </div>
                 <input id="calc-rate" type="range" min="20" max="90" step="5" value="35" class="w-full" />
               </div>
-
-              <div class="rounded-2xl border border-blue-500/30 bg-slate-950 p-6">
-                <div class="text-xs uppercase tracking-wider text-slate-400">Valore stimato bruciato al mese</div>
-                <div class="mt-1 text-4xl font-extrabold text-white" id="calc-monthly">700 €</div>
-                <p class="mt-2 text-xs leading-relaxed text-slate-400" id="calc-summary">
-                  Sono circa 20 ore al mese sottratte a cantieri o riposo. Il canone SmartFlow AI (109€/mese) pesa meno di un sesto di questa cifra.
-                </p>
-              </div>
             </div>
           </div>
 
-          <a href="#prezzi"
-             class="mt-6 block w-full rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-500">
-            Guarda la formula completa
-          </a>
+          <div class="rounded-2xl border border-blue-500/30 bg-slate-950 p-7">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Valore stimato bruciato al mese</div>
+            <div class="mt-2 text-4xl font-extrabold text-white sm:text-5xl" id="calc-monthly">700 €</div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400" id="calc-summary">
+              Sono circa 20 ore al mese sottratte a cantieri o riposo. Il canone SmartFlow AI (109€/mese) pesa circa 6.4x in meno di questa stima.
+            </p>
+            <a href="#prezzi"
+               class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500">
+              Vedi la formula completa →
+            </a>
+          </div>
         </div>
-
       </div>
+
     </div>
   </section>
 
   <!-- PER CHI È PENSATO (SETTORI) -->
-  <section id="settori" class="reveal border-t border-slate-800/80 bg-slate-900/40 py-20">
+  <section id="settori" class="reveal border-t border-slate-800/70 bg-slate-900/35 py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Settori ideali</span>
         <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Per chi è pensato SmartFlow AI</h2>
-        <p class="mt-3 text-slate-400">Se lavori su chiamata, intervento o preventivo e vuoi smettere di perdere ore tra carte, messaggi sparsi e conti a mano, siamo il partner giusto.</p>
+        <p class="mt-3 text-slate-400">Se lavori su chiamata, intervento o preventivo e vuoi smettere di perdere ore tra carte, messaggi sparsi e conti a mano.</p>
       </div>
 
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-6">
           <h3 class="text-lg font-bold text-white">Idraulici &amp; Termoidraulici</h3>
-          <p class="mt-2 text-sm text-slate-400">Gestione guasti, manutenzioni caldaie, listini materiali, diritto di chiamata e IVA agevolata al 10% o 22%.</p>
+          <p class="mt-2 text-sm text-slate-400">Gestione guasti, manutenzioni caldaie, listini materiali, diritto di chiamata e aliquote dedicate.</p>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-6">
           <h3 class="text-lg font-bold text-white">Elettricisti &amp; Impiantisti</h3>
-          <p class="mt-2 text-sm text-slate-400">Reportistica interventi rapidi, foto impianti prima/dopo, preventivi su misura e storico per ogni cliente.</p>
+          <p class="mt-2 text-sm text-slate-400">Reportistica interventi rapidi, foto impianti prima/dopo, preventivi su misura e storico cliente.</p>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-6">
           <h3 class="text-lg font-bold text-white">Imprese Edili &amp; Cartongessisti</h3>
-          <p class="mt-2 text-sm text-slate-400">Tracciamento ore squadra, materiali di consumo in cantiere e consuntivi sempre allineati ai costi reali.</p>
+          <p class="mt-2 text-sm text-slate-400">Tracciamento ore squadra, materiali di consumo in cantiere e consuntivi allineati ai costi reali.</p>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-6">
           <h3 class="text-lg font-bold text-white">Riparatori &amp; Manutentori</h3>
-          <p class="mt-2 text-sm text-slate-400">Schede intervento con firma digitale su smartphone, ricambi utilizzati e promemoria scadenze periodiche.</p>
+          <p class="mt-2 text-sm text-slate-400">Schede intervento con firma digitale su smartphone, ricambi utilizzati e promemoria scadenze.</p>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-6">
           <h3 class="text-lg font-bold text-white">Artigiani &amp; Squadre sul campo</h3>
-          <p class="mt-2 text-sm text-slate-400">Tutto quello che succede fuori sede arriva subito in ufficio, ordinato e pronto per essere preventivato o fatturato.</p>
+          <p class="mt-2 text-sm text-slate-400">Tutto quello che succede fuori sede arriva subito in ufficio, ordinato e pronto per essere gestito.</p>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/70 p-6">
           <h3 class="text-lg font-bold text-white">Piccole Aziende &amp; Laboratori</h3>
           <p class="mt-2 text-sm text-slate-400">CRM leggeri, controllo margini, magazzino essenziale e preventivi professionali su carta intestata.</p>
         </div>
@@ -350,7 +308,7 @@
   </section>
 
   <!-- COME FUNZIONA -->
-  <section id="come-funziona" class="reveal border-t border-slate-800/80 py-20">
+  <section id="come-funziona" class="reveal border-t border-slate-800/70 py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Come lavoriamo insieme</h2>
@@ -358,34 +316,34 @@
       </div>
 
       <div class="mt-14 grid gap-6 sm:grid-cols-3">
-        <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Step 1</span>
-          <h3 class="mt-2 text-lg font-bold text-white">Analisi del flusso reale</h3>
-          <p class="mt-2 text-sm text-slate-400">Ci racconti come gestisci oggi preventivi, listini e interventi. Ti mostriamo una demo funzionante sul tuo settore.</p>
+          <h3 class="mt-2 text-lg font-bold text-white">Mappatura del flusso reale</h3>
+          <p class="mt-2 text-sm text-slate-400">Ascoltiamo come gestisci oggi preventivi, listini e interventi per capire dove si blocca il tempo.</p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Step 2</span>
-          <h3 class="mt-2 text-lg font-bold text-white">Personalizzazione rapida</h3>
-          <p class="mt-2 text-sm text-slate-400">Configuriamo l'app con il tuo logo, i tuoi dati fiscali, le tue tariffe orarie e i tuoi listini materiali.</p>
+          <h3 class="mt-2 text-lg font-bold text-white">Progettazione su misura</h3>
+          <p class="mt-2 text-sm text-slate-400">Impostiamo struttura, tariffe, campi operativi e carta intestata partendo dalle tue esigenze reali.</p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-slate-900/60 p-6">
+        <div class="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Step 3</span>
           <h3 class="mt-2 text-lg font-bold text-white">Messa online e affiancamento</h3>
-          <p class="mt-2 text-sm text-slate-400">Attiviamo il tuo gestionale privato su cloud, accessibile da qualsiasi dispositivo, con supporto diretto quando serve.</p>
+          <p class="mt-2 text-sm text-slate-400">Attiviamo l'ambiente privato su cloud, accessibile da qualsiasi dispositivo, con supporto diretto.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- INVESTIMENTO / PREZZI -->
-  <section id="prezzi" class="reveal border-t border-slate-800/80 bg-slate-900/40 py-20">
+  <section id="prezzi" class="ambient-price reveal border-t border-slate-800/70 bg-slate-900/35 py-24">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
       <div class="text-center">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Investimento chiaro, zero sorprese</h2>
         <p class="mt-4 text-slate-400">Un'unica formula trasparente per avere il tuo gestionale su misura chiavi in mano.</p>
       </div>
 
-      <div class="mt-12 rounded-3xl border border-blue-500/30 bg-slate-900 p-8 sm:p-10 shadow-2xl">
+      <div class="mt-12 rounded-3xl border border-blue-500/30 bg-slate-900/90 p-8 sm:p-10 shadow-2xl">
         <div class="grid gap-8 md:grid-cols-2 md:items-center">
           <div>
             <span class="inline-block rounded-full bg-blue-500/15 px-3 py-1 text-xs font-semibold text-blue-300">
@@ -409,9 +367,10 @@
             <div class="text-sm text-slate-400">Mantenimento, Cloud &amp; Supporto</div>
             <div class="mt-1 text-3xl font-bold text-blue-400">109€ <span class="text-sm font-normal text-slate-400">/ mese</span></div>
 
-            <a href="#contatti"
+            <a href="https://wa.me/393499569581?text=Ciao%20Simone,%20vorrei%20informazioni%20sulla%20formula%20SmartFlow%20AI"
+               target="_blank"
                class="mt-6 block w-full rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500">
-              Richiedi informazioni
+              Richiedi una call su WhatsApp
             </a>
           </div>
         </div>
@@ -420,9 +379,9 @@
   </section>
 
   <!-- PENSIERO DEL CEO (TRUST THE PROCESS) -->
-  <section class="reveal border-t border-slate-800/80 py-20">
+  <section class="reveal border-t border-slate-800/70 py-24">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8 sm:p-10">
+      <div class="rounded-3xl border border-slate-800 bg-slate-900/80 p-8 sm:p-10">
         <div class="flex flex-col items-center gap-8 md:flex-row md:items-center">
           <div class="shrink-0">
             <div class="h-40 w-40 overflow-hidden rounded-2xl border-2 border-blue-500/40 bg-slate-800 shadow-lg flex items-center justify-center">
@@ -451,7 +410,7 @@
   </section>
 
   <!-- FAQ ANTI-OBIEZIONE -->
-  <section id="faq" class="reveal border-t border-slate-800/80 bg-slate-900/40 py-20">
+  <section id="faq" class="reveal border-t border-slate-800/70 bg-slate-900/35 py-24">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
       <div class="text-center">
         <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Domande frequenti</span>
@@ -459,43 +418,43 @@
       </div>
 
       <div class="mt-10 space-y-4">
-        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5" open>
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/85 p-5" open>
           <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
             Devo installare programmi pesanti sul telefono o sul PC?
             <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
           </summary>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            No. È una web app moderna: si apre direttamente dal browser (Safari, Chrome, Edge) su qualsiasi smartphone, tablet o computer, e puoi salvarla nella schermata home come un'icona esattamente come una normale app.
+            No. È una web app moderna: si apre direttamente dal browser su qualsiasi smartphone, tablet o computer, e puoi salvarla nella schermata home come un'icona.
           </p>
         </details>
 
-        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
           <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
             Posso caricare il mio listino prezzi in Excel o CSV?
             <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
           </summary>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Sì. Durante la fase di setup importiamo i tuoi listini fornitori, le tue tariffe orarie e il diritto di chiamata, così i tecnici possono scegliere gli articoli in pochi secondi senza riscriverli a mano.
+            Sì. Durante la progettazione importiamo listini, tariffe orarie e regole della tua ditta, così non devi rifare tutto da zero.
           </p>
         </details>
 
-        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
           <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
             I dati dei miei clienti e dei miei preventivi restano miei?
             <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
           </summary>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Assolutamente sì. Il tuo database è privato ed esclusivo per la tua ditta. Puoi esportare i tuoi dati e i tuoi preventivi in qualsiasi momento senza vincoli.
+            Assolutamente sì. L'ambiente è dedicato alla tua attività e puoi esportare i tuoi dati in qualsiasi momento senza vincoli.
           </p>
         </details>
 
-        <details class="group rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/85 p-5">
           <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white list-none">
-            E se il gestionale mi serve con una funzione specifica del mio mestiere?
+            E se non ho un prodotto standard già pronto?
             <span class="ml-4 text-blue-400 transition group-open:rotate-45">+</span>
           </summary>
           <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            È proprio il motivo per cui esiste SmartFlow AI. Non ti vendiamo un pacchetto rigido: partiamo da una base solida e la adattiamo al modo reale in cui lavora la tua squadra.
+            È proprio il punto di partenza: lavoriamo su misura a partire dal tuo flusso reale, così non paghi funzioni che non userai mai.
           </p>
         </details>
       </div>
@@ -503,7 +462,7 @@
   </section>
 
   <!-- CONTATTI VISIBILI IN CHIARO -->
-  <section id="contatti" class="reveal border-t border-slate-800/80 py-20">
+  <section id="contatti" class="reveal border-t border-slate-800/70 py-24">
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Contatti diretti</h2>
@@ -511,7 +470,7 @@
       </div>
 
       <div class="mt-12 grid gap-6 md:grid-cols-3">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
           <div class="text-xs font-semibold uppercase tracking-wider text-blue-400">Telefono</div>
           <div class="mt-2 text-lg font-bold text-white">+39 349 956 9581</div>
           <p class="mt-1 text-xs text-slate-400">Chiamata diretta o SMS</p>
@@ -520,7 +479,7 @@
           </a>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
           <div class="text-xs font-semibold uppercase tracking-wider text-blue-400">Email</div>
           <div class="mt-2 text-lg font-bold text-white break-all">info@smartflowai.it</div>
           <p class="mt-1 text-xs text-slate-400">Per richieste, listini o preventivi</p>
@@ -529,10 +488,10 @@
           </a>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">WhatsApp</div>
           <div class="mt-2 text-lg font-bold text-white">+39 349 956 9581</div>
-          <p class="mt-1 text-xs text-slate-400">Risposta rapida per demo e info</p>
+          <p class="mt-1 text-xs text-slate-400">Risposta rapida per call e info</p>
           <a href="https://wa.me/393499569581?text=Ciao%20SmartFlow%20AI,%20vorrei%20informazioni"
              target="_blank"
              class="mt-4 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300">
@@ -570,7 +529,7 @@
   </footer>
 
   <!-- PULSANTE WHATSAPP FLOTTANTE -->
-  <a href="https://wa.me/393499569581?text=Ciao%20Simone,%20ho%20provato%20la%20demo%20di%20SmartFlow%20AI"
+  <a href="https://wa.me/393499569581?text=Ciao%20Simone,%20ho%20visto%20il%20sito%20di%20SmartFlow%20AI"
      target="_blank"
      aria-label="Scrivi su WhatsApp"
      class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-slate-950 shadow-xl shadow-emerald-500/25 transition hover:scale-105 hover:bg-emerald-400">
@@ -580,7 +539,23 @@
   </a>
 
   <script>
-    // 1. Reveal allo scroll
+    // Barra di avanzamento lettura
+    const progressBar = document.getElementById('read-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    // Menu mobile drawer
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    });
+
+    // Reveal allo scroll
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -592,7 +567,7 @@
     }, { threshold: 0.12 });
     revealEls.forEach((el) => revealObserver.observe(el));
 
-    // 2. Contatori numerici
+    // Contatori numerici
     const counters = document.querySelectorAll('.counter');
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -617,7 +592,7 @@
     }, { threshold: 0.4 });
     counters.forEach((el) => counterObserver.observe(el));
 
-    // 3. Switch Prima / Dopo
+    // Switch Prima / Dopo
     const btnBefore = document.getElementById('btn-before');
     const btnAfter = document.getElementById('btn-after');
     const panel = document.getElementById('comparison-panel');
@@ -626,9 +601,9 @@
         border: 'border-blue-500/30',
         accent: 'text-blue-400',
         items: [
-          ['Sul campo', 'Compili ore, materiali e firma del cliente in 30 secondi dallo smartphone, anche con una mano sola.'],
+          ['Sul campo', 'Compili ore, materiali e riscontri in pochi tocchi dallo smartphone, con campi pensati per il tuo mestiere.'],
           ['La sera', 'Chiudi la giornata libero: niente trascrizioni da foglietti sporchi o foto perse dentro le chat WhatsApp.'],
-          ['Margini & preventivi', 'Listini, IVA e PDF su carta intestata già pronti, con storico completo per ogni cliente o impianto.']
+          ['Margini & preventivi', 'Listini, IVA e storico cliente sempre allineati, così riduci sviste e tempi morti nella chiusura.']
         ]
       },
       before: {
@@ -644,7 +619,7 @@
 
     function setComparison(mode) {
       const cfg = cmpData[mode];
-      panel.className = `mt-7 grid gap-4 rounded-2xl border ${cfg.border} bg-slate-950/90 p-6 sm:grid-cols-3 transition`;
+      panel.className = `mt-7 grid gap-5 rounded-2xl border ${cfg.border} bg-slate-950/90 p-6 sm:grid-cols-3 transition`;
       [1, 2, 3].forEach((i) => {
         const lbl = document.getElementById(`cmp-label-${i}`);
         const txt = document.getElementById(`cmp-text-${i}`);
@@ -663,37 +638,7 @@
     btnBefore.addEventListener('click', () => setComparison('before'));
     btnAfter.addEventListener('click', () => setComparison('after'));
 
-    // 4. Simulatore Mandatino
-    let currentJob = 'Riparazione perdita';
-    let currentMaterial = 35;
-    const hourlyRate = 40;
-    const jobBtns = document.querySelectorAll('.job-btn');
-    const simHours = document.getElementById('sim-hours');
-
-    function updateSimulator() {
-      const hours = Number(simHours.value);
-      const labor = Math.round(hours * hourlyRate);
-      const total = labor + currentMaterial;
-      document.getElementById('sim-hours-label').textContent = `${hours} ${hours === 1 ? 'ora' : 'ore'}`;
-      document.getElementById('sim-job-title').textContent = currentJob;
-      document.getElementById('sim-labor').textContent = `${labor} €`;
-      document.getElementById('sim-materials').textContent = `${currentMaterial} €`;
-      document.getElementById('sim-total').textContent = `${total} €`;
-    }
-
-    jobBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        jobBtns.forEach((b) => b.className = 'job-btn rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-xs font-semibold text-slate-300 hover:border-slate-500');
-        btn.className = 'job-btn rounded-xl border border-blue-500 bg-blue-500/15 px-3 py-2.5 text-left text-xs font-semibold text-white';
-        currentJob = btn.dataset.job;
-        currentMaterial = Number(btn.dataset.material);
-        updateSimulator();
-      });
-    });
-    simHours.addEventListener('input', updateSimulator);
-    updateSimulator();
-
-    // 5. Calcolatore Costi / Tempo Perso
+    // Calcolatore Costi / Tempo Perso
     const calcHours = document.getElementById('calc-hours');
     const calcRate = document.getElementById('calc-rate');
 
